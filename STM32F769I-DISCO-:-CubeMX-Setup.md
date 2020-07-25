@@ -75,3 +75,7 @@ _RNG_ is deactivated.
 * USB_HOST: Not available.
 
 ## Clock Configuration
+
+![Clock Configuration (1)](https://github.com/Martin-Guenther/STM32_Fundamentals_and_Templates/blob/master/wiki_files/st32f769_Clock_Configuration_1.PNG)
+  
+![Clock Configuration (2)](https://github.com/Martin-Guenther/STM32_Fundamentals_and_Templates/blob/master/wiki_files/st32f769_Clock_Configuration_2.PNG)
