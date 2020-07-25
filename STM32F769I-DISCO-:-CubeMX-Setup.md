@@ -1,3 +1,5 @@
+## Pinout & Configuration
+
 ### System Core
 *  _IWDG_: `Activated` is unchecked.
 * _RCC_: _HSE_ and _LSE_ are set to `Crystal/Ceramic Resonator`, everything else is deactivated.
@@ -71,3 +73,5 @@ _RNG_ is deactivated.
 * PDM2PCM: Not available.
 * USB_DEVICE: _Class For HS IP_ is set to `Disbale`.
 * USB_HOST: Not available.
+
+## Clock Configuration
