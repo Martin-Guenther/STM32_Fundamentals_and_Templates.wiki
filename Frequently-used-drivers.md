@@ -65,6 +65,20 @@ void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
   // update second half of data buffer
 }
 ```
-The transmission is started with `HAL_UART_Transmit_DMA(&huart1, data_buffer, sizeof(data_buffer))`. When the first half is transmitted, `HAL_UART_TxHalfCpltCallback()` gets called and updates the data_buffer. That causes a _Half of DMA buffer transferred interrupt_ that calls
+The transmission is started with `HAL_UART_Transmit_DMA(&huart1, data_buffer, sizeof(data_buffer))`. When the first half is transmitted, `HAL_UART_TxHalfCpltCallback()` gets called and updates the part of the data buffer that has already been transmitted. After the second half of the data_buffer has been transmitted, `HAL_UART_TxCpltCallback()` gets called and updates the rest of the data buffer. Because _Mode_ is set to `Circular`, this process repeats again and again.
 
 ## DMA
+There are two DMA controllers in the STM32F7. They can perform memory-to-peripheral, peripheral-to-memory and controller_2 can also perform memory-to-memory operations.
+### Memory-to-Memory
+For a memory-to-memory DMA operation, in CubeMX under _System Core_ -> _DMA_ -> _DMA2_ a new `MEMTOMEM` DMA request is added. A memory-to-memory operation can then be performed as follows.
+```
+HAL_DMA_Start(&hdma_memtomem_dma2_stream0, (uint32_t)buffer_1, (uint32_t)buffer_2, sizeof(buffer_1) / sizeof(buffer_1[0])); // starts data transfer
+do_other_stuff(); // does not need the data in buffer_2
+HAL_DMA_PollForTransfer(&hdma_memtomem_dma2_stream0, HAL_DMA_FULL_TRANSFER, HAL_MAX_DELAY); // waits for the transfer to be completed
+process_buffer_2(); // needs the data in buffer_2
+```
+Of course it is not efficient to poll until the transfer is completed. It is better to use the interrupt version.
+
+Further readings about DMA:  
+https://visualgdb.com/tutorials/arm/stm32/dma/  
+https://www.st.com/resource/en/application_note/dm00046011-using-the-stm32f2-stm32f4-and-stm32f7-series-dma-controller-stmicroelectronics.pdf
