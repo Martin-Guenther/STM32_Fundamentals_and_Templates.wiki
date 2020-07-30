@@ -83,9 +83,13 @@ HAL_DMA_PollForTransfer(&hdma_memtomem_dma2_stream0, HAL_DMA_FULL_TRANSFER,
 process_buffer_2();                                                                // needs the data in buffer_2
 ```
 Of course it is not efficient to poll until the transfer is completed. It is better to use the interrupt version.  
-
-***
-
+  
 Further readings about DMA:  
 https://visualgdb.com/tutorials/arm/stm32/dma/  
 https://www.st.com/resource/en/application_note/dm00046011-using-the-stm32f2-stm32f4-and-stm32f7-series-dma-controller-stmicroelectronics.pdf
+  
+## USB (Device)
+USB is a large topic. Here I will only put down some important things to remember.  
+When you want to implement a USB device, you chooses one of the usb classes in _STM32CubeMX_ -> _Middleware_ -> _USB_DEVICE_. Therefore USB must be activated under _Connectivity_.
+  
+### Audio Device Class
